@@ -6,6 +6,10 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { OrganizationsModule } from './organizations/organizations.module';
+import { UsersModule } from './users/users.module';
+import { AuthModule } from './auth/auth.module';
+import { KnowledgeBaseModule } from './knowledge-base/knowledge-base.module';
+import { KnowledgeBaseController } from './knowledge-base/knowledge-base.controller';
 
 @Module({
   imports: [
@@ -29,8 +33,14 @@ import { OrganizationsModule } from './organizations/organizations.module';
     }),
 
     OrganizationsModule,
+
+    UsersModule,
+
+    AuthModule,
+
+    KnowledgeBaseModule,
   ],
-  controllers: [AppController],
+  controllers: [AppController, KnowledgeBaseController],
   providers: [AppService],
 })
 export class AppModule {}
